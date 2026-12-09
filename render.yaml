@@ -1,6 +1,7 @@
 # Free demo only. Render's free Postgres is temporary and expires.
 databases:
   - name: interntrack-demo-db
+    ipAllowList: []
     databaseName: interntrack
     user: interntrack
     plan: free
