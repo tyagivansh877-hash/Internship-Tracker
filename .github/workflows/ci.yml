@@ -48,5 +48,14 @@ jobs:
           done
           docker compose logs
           exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend
       - run: docker compose down -v
         if: always()
