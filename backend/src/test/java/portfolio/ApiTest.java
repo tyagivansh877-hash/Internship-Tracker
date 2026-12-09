@@ -21,6 +21,12 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
   mvc.perform(put("/api/applications/"+id).with(httpBasic(a,p)).with(csrf()).contentType("application/json").content(body.replace("SAVED","APPLIED"))).andExpect(jsonPath("$.status").value("APPLIED"));
   mvc.perform(delete("/api/applications/"+id).with(httpBasic(a,p)).with(csrf())).andExpect(status().isNoContent());
  }
+ @Test void profilePersistence()throws Exception{
+ String u="profile"+System.nanoTime(),p="demo-password-123";
+ mvc.perform(post("/api/register").with(csrf()).contentType("application/json").content("{\"username\":\""+u+"\",\"password\":\""+p+"\"}")).andExpect(status().isCreated());
+ mvc.perform(put("/api/profile").with(httpBasic(u,p)).with(csrf()).contentType("application/json").content("{\"skills\":\"Java, SQL\"}")).andExpect(status().isOk());
+ mvc.perform(get("/api/profile").with(httpBasic(u,p))).andExpect(jsonPath("$.skills").value("Java, SQL"));
+ }
  @Test void anonymousDenied()throws Exception{mvc.perform(get("/api/applications")).andExpect(status().isUnauthorized());}
  @Test void csrfRequired()throws Exception{mvc.perform(post("/api/register").contentType("application/json").content("{}")).andExpect(status().isForbidden());}
 }
