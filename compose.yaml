@@ -16,7 +16,10 @@ services:
     build: backend
     environment:
       SECURE_COOKIE: ${SECURE_COOKIE:-false}
-      DB_URL: jdbc:postgresql://db:5432/interntrack
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_NAME: interntrack
+      DB_USER: interntrack
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
     depends_on:
       db:
