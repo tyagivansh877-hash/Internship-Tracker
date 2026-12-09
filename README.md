@@ -20,5 +20,8 @@ Browser -> nginx -> Spring Security -> REST controller -> JPA -> PostgreSQL. Fly
 ## Testing
 CI runs Maven integration tests against PostgreSQL, Vitest logic tests, TypeScript build and Docker Compose startup smoke test. Local backend tests require a disposable PostgreSQL database and DB_PASSWORD. Frontend: npm install, npm test, npm run build.
 
+## Upgrade
+Server-managed browser sessions, persistent skill profiles, Recharts pipeline chart, in-app due-task summary, Swagger UI at /swagger-ui/index.html, and Playwright browser workflow tests. See [deployment checklist](docs/deployment.md).
+
 ## Limitations
-Local loopback deployment only. HTTP Basic credentials are held in React memory; production requires HTTPS, stronger session/token management, rate limits and security review. No JWT, Swagger UI, Tailwind, Recharts, Testcontainers, browser E2E, lockfile, or live listing ingestion yet. Skills are entered manually and not persisted. No automatic reminders, historical stage events or resume file uploads. Do not claim production deployment or measured performance. Manual demo: register, create an entry, move stages, compare skills, export CSV, sign out and verify another account cannot see the entry.
+Local loopback deployment only. HTTP Basic remains available for API clients; browser login uses HttpOnly session cookies. Public deployment requires HTTPS, rate limiting, backups and security review. No JWT, Tailwind, Testcontainers, dependency lockfile, live listing ingestion, background notifications, historical stage events or resume file uploads. In-app reminders are calculated when the dashboard renders. Do not claim production deployment or measured performance. Manual demo: register, create an entry, move stages, compare skills, export CSV, sign out and verify another account cannot see the entry.
