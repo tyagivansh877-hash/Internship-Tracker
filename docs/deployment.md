@@ -1,0 +1,2 @@
+# Deployment checklist
+The Compose stack binds nginx to localhost only. For a hosted demo, provision a VM with Docker, configure an HTTPS reverse proxy to port 8080, set SECURE_COOKIE=true on the backend, and keep PostgreSQL private. Configure backups, rate limiting at the proxy, resource limits and monitoring before exposing registration. Store DB_PASSWORD outside Git. No public deployment is provisioned by this repository. Use fictional demo data. Rotate credentials and restore-test backups before real use.
