@@ -1,0 +1,41 @@
+# Free demo only. Render's free Postgres is temporary and expires.
+databases:
+  - name: interntrack-demo-db
+    databaseName: interntrack
+    user: interntrack
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: interntrack-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    autoDeployTrigger: commit
+    healthCheckPath: /api/csrf
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: interntrack-demo-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: interntrack-demo-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: interntrack-demo-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: interntrack-demo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: interntrack-demo-db
+          property: password
+      - key: SECURE_COOKIE
+        value: "true"
