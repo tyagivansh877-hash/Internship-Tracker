@@ -1,2 +1,24 @@
-# Internship-Tracker
-Full stack internship tracking and career intelligence platform built with React, Spring Boot, PostgreSQL and Docker.
+# InternTrack
+[![CI](https://github.com/tyagivansh877-hash/Internship-Tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/tyagivansh877-hash/Internship-Tracker/actions/workflows/ci.yml)
+
+AI-assisted full-stack learning project for managing internship applications. React/TypeScript, Java 21 Spring Boot, PostgreSQL, Flyway, Docker and GitHub Actions.
+
+## Run locally
+Install Docker with Compose. Clone this repository and run:
+```sh
+export DB_PASSWORD="$(openssl rand -hex 24)"
+docker compose up --build -d
+```
+Open http://localhost:8080 after startup. Register with a username and password of at least 12 characters. Keep the database password securely for future restarts. Use fictional data for demos.
+
+## Features
+Application CRUD, six-stage Kanban-style board, search, pipeline counts, current positive-stage share, deadline/interview/follow-up planner, resume version labels, CSV export, exact-token skill matching and explainable priority score. Fee requests flag risk but do not prove fraud. Score is skill coverage minus 40 for expired deadlines, or zero for fee requests; missing requirements score zero. Analytics are current snapshots, not historical conversion rates.
+
+## Architecture
+Browser -> nginx -> Spring Security -> REST controller -> JPA -> PostgreSQL. Flyway manages schema. BCrypt hashes passwords; authenticated owner filters isolate records. CSRF tokens protect mutations. See [API contract](docs/api.md).
+
+## Testing
+CI runs Maven integration tests against PostgreSQL, Vitest logic tests, TypeScript build and Docker Compose startup smoke test. Local backend tests require a disposable PostgreSQL database and DB_PASSWORD. Frontend: npm install, npm test, npm run build.
+
+## Limitations
+Local loopback deployment only. HTTP Basic credentials are held in React memory; production requires HTTPS, stronger session/token management, rate limits and security review. No JWT, Swagger UI, Tailwind, Recharts, Testcontainers, browser E2E, lockfile, or live listing ingestion yet. Skills are entered manually and not persisted. No automatic reminders, historical stage events or resume file uploads. Do not claim production deployment or measured performance. Manual demo: register, create an entry, move stages, compare skills, export CSV, sign out and verify another account cannot see the entry.
