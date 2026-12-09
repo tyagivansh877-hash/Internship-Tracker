@@ -1,2 +1,4 @@
 # API
 All requests are same-origin via nginx. GET /api/csrf returns token and header name; send that header and its cookie for mutations. Register via POST /api/register with username/password. Other endpoints require HTTP Basic authentication. GET /api/applications lists only the authenticated owner's entries. POST creates, PUT /api/applications/{id} replaces editable fields, DELETE removes. Cross-owner IDs return 404. Fields: company, role, status, deadline, interview, followup, skills, resume, fee, source. Dates are ISO dates or null. Status: SAVED, APPLIED, SHORTLISTED, INTERVIEW, OFFER, REJECTED. No live job scraping or automated applications.
+
+Browser login: POST /api/login with URL-encoded username/password and CSRF header. Session cookie authenticates subsequent calls. POST /api/logout invalidates session. GET/PUT /api/profile reads/writes the current user's skills. Swagger UI: /swagger-ui/index.html. HTTP Basic remains available for API clients.
