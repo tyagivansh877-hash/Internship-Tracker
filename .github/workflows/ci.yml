@@ -1,0 +1,52 @@
+name: InternTrack CI
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: interntrack
+          POSTGRES_USER: interntrack
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U interntrack" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: mvn -B -f backend/pom.xml verify
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit
+      - run: npm test
+      - run: npm run build
+  compose:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/api/csrf >/dev/null; then exit 0; fi
+            sleep 3
+          done
+          docker compose logs
+          exit 1
+      - run: docker compose down -v
+        if: always()
